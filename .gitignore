@@ -1,0 +1,19 @@
+.env
+.env.local
+*.env
+**/.env
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# Generované dashboardy a galérie (vznikajú lokálne z tvojich dát)
+dashboard.html
+custom-dashboard.html
+**/master-gallery.html
+
+# Reálne brandy, produkty, obrázky — nikdy do gitu.
+# V gite ostáva len skeleton README a šablóna .env.
+brands/*
+!brands/README.md
+!brands/.env.example
