@@ -636,7 +636,16 @@ def build_html(items: list, existing_flagged: dict) -> str:
     sections.sort(key=lambda t: t[0], reverse=True)
     sections_html = [s[1] for s in sections]
 
-    grid_content = "\n".join(sections_html) if sections_html else '<div class="empty-state">Žiadne ad-sets nenájdené.</div>'
+    empty_msg = (
+        '<div class="empty-state">'
+        'Zatiaľ žiadne bannery.<br><br>'
+        'Vygeneruj nejaké podľa workflow v <code>README.md</code> '
+        '(Krok 6 — Image Generation). Dashboard auto-discoveruje všetko v '
+        '<code>brands/*/products/*/product-image-ads/*/outputs*/manifest.json</code> '
+        'a po novom builde sa tu objavia.'
+        '</div>'
+    )
+    grid_content = "\n".join(sections_html) if sections_html else empty_msg
 
     return f"""<!DOCTYPE html>
 <html lang="sk">

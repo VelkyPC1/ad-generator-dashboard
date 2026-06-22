@@ -198,6 +198,53 @@ Verdikt per ad: PASS / PASS s drobnosťou / FAIL → regen.
 
 ---
 
+## Krok 7 — Dashboard (prezeranie + flagovanie bannerov)
+
+Po vygenerovaní bannerov nechceš otvárať desiatky PNG ručne. `tools/build_dashboard.py`
+auto-discoveruje **všetky** vygenerované bannery naprieč brandmi a zlúči ich do jednej
+HTML galérie s filtrami, lightboxom a flag systémom.
+
+### Vygenerovať a spustiť
+
+```bash
+# 1. Postav dashboard.html zo všetkých manifestov
+python3 tools/build_dashboard.py
+
+# 2. Spusti lokálny server a otvor v prehliadači (localhost:8077)
+bash tools/serve_dashboard.sh
+```
+
+`build_dashboard.py` skenuje `brands/*/products/*/product-image-ads/*/outputs*/manifest.json`
+(vrátane jazykových variantov `outputs-cz`, `outputs-hu`, …). Funguje aj na prázdnom repe —
+kým nemáš žiadne bannery, ukáže nápovedu namiesto galérie.
+
+### Čo dashboard vie
+
+| Funkcia | Popis |
+|---|---|
+| **Brand / jazyk filter** | Prepínanie medzi brandmi a krajinami |
+| **Flag systém** | Klik na banner ho označí „na úpravu" (uložené do `localStorage`) |
+| **Export flagged.json** | Stiahne zoznam flagnutých bannerov — vstup pre cielenú regeneráciu |
+| **Import flagged.json** | Pre-selectne flagy pri načítaní |
+| **Lightbox** | Zväčšenie bannera na celú obrazovku |
+
+> **Tip:** flagni len bannery, ktoré treba prerobiť, exportuj `flagged.json` a regeneruj
+> **iba tie** — šetríš API kredity (každý obrázok niečo stojí).
+
+### Per-brand galéria (voliteľné)
+
+Pre samostatnú galériu jedného brandu (bez filtrov, len jeho bannery):
+
+```bash
+python3 tools/build_master_gallery.py brands/my-brand
+# → brands/my-brand/master-gallery.html
+```
+
+> Vygenerované `dashboard.html` aj `master-gallery.html` sú v `.gitignore` — sú to
+> lokálne artefakty z tvojich dát, nepatria do gitu.
+
+---
+
 ## Bonus — Multi-language flow (voliteľný)
 
 Ak chceš ad sadu v ďalších jazykoch (CZ / HU / RO / DE / EN / ...):
