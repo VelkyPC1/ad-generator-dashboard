@@ -4,6 +4,9 @@ Systém na produkciu AI static ads podľa Motion Foundations metodiky. Vstupom j
 
 > **Kľúčový princíp:** *Brand DNA prvé, AI druhé. Strategia raz, execution často. Text-first lokalizácia.*
 
+> 🚀 **Začínaš?** Choď rovno na [QUICKSTART.md](QUICKSTART.md) — krátky návod od nuly
+> po prvý banner a dashboard. Tento README je detailná referencia ku každému kroku.
+
 ---
 
 ## Mental model — 4 vrstvy systému
